@@ -182,7 +182,9 @@
  citar-org-node
  :ensure t
  :after (citar org-node)
+ :bind (("C-c b r" . citar-org-node-open-resource))
  :config (citar-org-node-mode 1)
+
  ;; Automatically pass `citar-org-node-fallback-org-capture-template-key`
  ;; to `org-capture` when creating a new literature note so the picker is skipped.
  (advice-add
