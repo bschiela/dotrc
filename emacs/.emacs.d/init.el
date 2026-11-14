@@ -155,7 +155,9 @@
  :bind
  (("C-c b i" . citar-insert-citation)
   ("C-c b o" . citar-open)
-  ("C-c b n" . citar-open-notes))
+  ("C-c b l" . citar-open-links)
+  ("C-c b n" . citar-open-notes)
+  ("C-c b e" . citar-open-entry))
  :custom
  ;; Specify paths
  (org-cite-global-bibliography (directory-files "~/workspace/biblib/" t "\\.bib\\'"))
@@ -180,4 +182,18 @@
  citar-org-node
  :ensure t
  :after (citar org-node)
- :config (citar-org-node-mode 1))
+ :config (citar-org-node-mode 1)
+ ;; Automatically pass `citar-org-node-fallback-org-capture-template-key`
+ ;; to `org-capture` when creating a new literature note so the picker is skipped.
+ (advice-add
+  'citar-open-notes
+  :around
+  (lambda (orig-fn &rest args)
+    (cl-letf* ((orig-capture (symbol-function 'org-capture))
+               ((symbol-function 'org-capture)
+                (lambda (&optional goto keys)
+                  (funcall orig-capture
+                           goto
+                           (or keys
+                               citar-org-node-fallback-org-capture-template-key)))))
+      (apply orig-fn args)))))
