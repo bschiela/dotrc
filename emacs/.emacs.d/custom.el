@@ -10,7 +10,6 @@
  '(citar-org-node-fallback-org-capture-template-key "n")
  '(citar-org-node-new-node-title-template "${=key=}")
  '(evil-undo-system 'undo-redo)
- '(fido-vertical-mode t)
  '(fill-column 88)
  '(org-agenda-files '("~/workspace/orgmode/main.org" "~/workspace/orgmode/log.org"))
  '(org-checkbox-hierarchical-statistics nil)

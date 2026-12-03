@@ -32,6 +32,20 @@
 
 ;;; packages
 
+;;; minibuffer completion
+(use-package vertico :ensure t :init (vertico-mode))
+
+(use-package
+ orderless
+ :ensure t
+ :custom
+ (completion-styles '(orderless basic))
+ (completion-category-overrides '((file (styles partial-completion)))))
+
+(use-package marginalia :ensure t :init (marginalia-mode))
+
+(use-package savehist :init (savehist-mode))
+
 (use-package
  elisp-autofmt
  :ensure t
@@ -105,6 +119,7 @@
  ;;; refile
  (setq org-refile-targets '((org-agenda-files :maxlevel . 5)))
  (setq org-refile-use-outline-path 'file)
+ (setq org-outline-path-complete-in-steps nil)
  (setq org-refile-allow-creating-parent-nodes 'confirm)
  ;;; latex
  (setq org-latex-create-formula-image-program 'dvipng))
@@ -168,9 +183,6 @@
  (org-cite-insert-processor 'citar)
  (org-cite-follow-processor 'citar)
  (org-cite-activate-processor 'citar)
-
- ;; Use standard Emacs completion (fido-vertical-mode) for selecting multiple keys
- (citar-select-multiple nil)
 
  ;; open pdfs etc. in default system viewer
  (citar-file-open-functions
