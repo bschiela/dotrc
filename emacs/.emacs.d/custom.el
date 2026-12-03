@@ -22,6 +22,7 @@
      ("\\.x?html?\\'" . default)
      ("\\.pdf\\'" . default)))
  '(org-id-link-to-org-use-id 'create-if-interactive)
+ '(org-list-allow-alphabetical t)
  '(org-mem-updater-mode t)
  '(org-mem-watch-dirs '("~/workspace/orgmode"))
  '(org-node-creation-fn 'org-node-new-file)
