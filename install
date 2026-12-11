@@ -16,6 +16,7 @@ if command -v stow >/dev/null 2>&1; then
   stow bash -t ~
   stow zsh -t ~
   stow tmux -t ~
+  stow screen -t ~
   stow vim -t ~
   stow emacs -t ~
   stow git -t ~
