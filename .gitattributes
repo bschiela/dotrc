@@ -1,1 +1,2 @@
 .zshrc filter=ignore-local-blocks
+.gitconfig filter=ignore-local-blocks
