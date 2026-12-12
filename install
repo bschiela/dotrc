@@ -11,7 +11,7 @@ else
 fi
 
 if command -v stow >/dev/null 2>&1; then
-  pushd $home_to_here
+  pushd $home_to_here > /dev/null
   stow readline -t ~
   stow bash -t ~
   stow zsh -t ~
@@ -24,7 +24,7 @@ if command -v stow >/dev/null 2>&1; then
   stow conda -t ~
   stow ack -t ~
   stow python -t ~
-  popd
+  popd > /dev/null
 else
   echo stow not found, skipping several configs...
 fi
