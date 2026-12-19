@@ -13,13 +13,28 @@ elif [[ $OSTYPE == linux-gnu* ]]; then # WSL, GNU
   export LIBGL_ALWAYS_INDIRECT=1
 fi
 
+# ----- [PS1 prompt] -----
+
 export GIT_PS1_DESCRIBE_STYLE=branch
 export GIT_PS1_SHOWDIRTYSTATE=yes
 export GIT_PS1_SHOWSTASHSTATE=yes
 export GIT_PS1_SHOWUNTRACKEDFILES=yes
 export GIT_PS1_SHOWUPSTREAM=yes
-PS1_GIT='\[\e[33;4m\]\u@\h\[\e[00m\]:\[\e[36m\]\w\[\e[00m\]\[\e[32m\]$(__git_ps1)\[\e[00m\]\n[$?]$([ \j -ne 0 ] && echo \(\j\))\$ '
-PS1_NOGIT=PS1='\[\e[33;4m\]\u@\h\[\e[00m\]:\[\e[36m\]\w\[\e[00m\]\[\e[32m\]\[\e[00m\]\n[$?]$([ \j -ne 0 ] && echo \(\j\))\$ '
+
+# Exit status in [red], shown only when nonzero
+__ps1_status() {
+    [ "$1" -ne 0 ] && printf '[\001\e[31m\002%s\001\e[00m\002]' "$1"
+    return 0
+}
+
+# Job count in (bold bright yellow), shown only when there are jobs
+__ps1_jobs() {
+    [ "$1" -ne 0 ] && printf '(\001\e[1;93m\002%s\001\e[00m\002)' "$1"
+    return 0
+}
+
+PS1_GIT='\[\e[33;4m\]\u@\h\[\e[00m\]:\[\e[36m\]\w\[\e[00m\]\[\e[32m\]$(__git_ps1)\[\e[00m\]\n$(__ps1_status $?)$(__ps1_jobs \j)\$ '
+PS1_NOGIT='\[\e[33;4m\]\u@\h\[\e[00m\]:\[\e[36m\]\w\[\e[00m\]\n$(__ps1_status $?)$(__ps1_jobs \j)\$ '
 PS1=$PS1_GIT
 
 export HISTTIMEFORMAT="[%_m/%d %a %_I:%M:%S %p] "
