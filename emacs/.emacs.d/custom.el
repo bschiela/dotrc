@@ -11,7 +11,8 @@
  '(citar-org-node-new-node-title-template "${=key=}")
  '(evil-undo-system 'undo-redo)
  '(fill-column 88)
- '(org-agenda-files '("~/workspace/orgmode/main.org" "~/workspace/orgmode/log.org"))
+ '(org-agenda-files
+   '("~/workspace/orgmode/main.org" "~/workspace/orgmode/log.org"))
  '(org-checkbox-hierarchical-statistics nil)
  '(org-file-apps
    '(("\\.\\(png\\|jpe?g\\|gif\\|svg\\|webp\\|tiff?\\)\\'" . system)
@@ -24,18 +25,10 @@
  '(org-node-creation-fn 'org-node-new-file)
  '(org-node-file-directory-ask "~/workspace/orgmode/nodes")
  '(org-todo-keywords
-   '((sequence
-      "TODO(t)" "NEXT(n)" "WIP(w!)" "BLOCKED(b@)" "|" "DONE(d!)" "CANCELLED(c@)")))
+   '((sequence "TODO(t)" "NEXT(n)" "WIP(w!)" "BLOCKED(b@)" "|" "DONE(d!)" "CANCELLED(c@)")))
  '(package-selected-packages
-   '(aggressive-indent
-     citar-org-node
-     elisp-autofmt
-     evil-org
-     marginalia
-     orderless
-     powerline
-     transient
-     vertico)))
+   '(aggressive-indent citar-org-node elisp-autofmt evil-org marginalia orderless powerline
+		       transient vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
