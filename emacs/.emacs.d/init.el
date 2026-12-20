@@ -95,8 +95,6 @@
  (setq org-image-actual-width nil)
  ;;; images
  (setq org-startup-with-inline-images t)
- ;; C-c C-o on an image always opens it in the macOS default app
- (add-to-list 'org-file-apps `(,(image-file-name-regexp) . system))
  ;;; logging
  (setq org-log-into-drawer t)
  (setq org-log-done t)
