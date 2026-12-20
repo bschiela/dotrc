@@ -1,3 +1,5 @@
+;;; init.el -*- lexical-binding: t -*-
+
 (setq inhibit-startup-screen t)
 
 (setq custom-file "~/.emacs.d/custom.el")
@@ -31,6 +33,13 @@
   (require 'use-package))
 
 ;;; packages
+
+;;; GUI Emacs launched from macOS Spotlight doesn't inherit your shell PATH (needed for LaTeX)
+(use-package
+ exec-path-from-shell
+ :ensure t
+ :if (memq window-system '(mac ns))
+ :config (exec-path-from-shell-initialize))
 
 ;;; minibuffer completion
 (use-package vertico :ensure t :init (vertico-mode))
@@ -78,6 +87,10 @@
  (setq org-tags-column -80)
  (add-to-list 'org-export-backends 'org)
  (setq org-image-actual-width nil)
+ ;;; images
+ (setq org-startup-with-inline-images t)
+ ;; C-c C-o on an image always opens it in the macOS default app
+ (add-to-list 'org-file-apps `(,(image-file-name-regexp) . system))
  ;;; logging
  (setq org-log-into-drawer t)
  (setq org-log-done t)
@@ -122,9 +135,24 @@
  (setq org-outline-path-complete-in-steps nil)
  (setq org-refile-allow-creating-parent-nodes 'confirm)
  ;;; latex
- (setq org-latex-create-formula-image-program 'dvipng))
+ (setq org-startup-with-latex-preview (display-graphic-p)))
 
 (use-package powerline :ensure t :config (powerline-center-evil-theme))
+
+;;; GUI theme follows macOS light/dark mode
+(defun my/apply-theme (appearance)
+  "Load a dark or light theme to match macOS APPEARANCE (`dark' or `light')."
+  (mapc #'disable-theme custom-enabled-themes)
+  (load-theme
+   (if (eq appearance 'dark)
+       'modus-vivendi
+     'modus-operandi)
+   t)
+  (powerline-reset)) ; redraw the mode line in the new colors
+(when (boundp 'ns-system-appearance-change-functions) ; hook provided by emacs-plus
+  (add-hook 'ns-system-appearance-change-functions #'my/apply-theme)
+  (when (display-graphic-p) ; also set the theme once at startup
+    (my/apply-theme ns-system-appearance)))
 
 (use-package
  evil-org
